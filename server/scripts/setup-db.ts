@@ -17,6 +17,8 @@ async function main() {
     LMS_AUTH_PASSWORD: requireEnv('LMS_AUTH_PASSWORD'),
     LMS_STAFF_PASSWORD: requireEnv('LMS_STAFF_PASSWORD'),
     LMS_PATRON_PASSWORD: requireEnv('LMS_PATRON_PASSWORD'),
+    // Host part of the app's MySQL accounts; '%' when the app runs on another machine.
+    DB_APP_HOST: process.env.DB_APP_HOST ?? 'localhost',
   };
 
   for (const file of FILES) {

@@ -39,7 +39,9 @@ const sameOriginWrites: RequestHandler = (req, _res, next) => {
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 'loopback');
+  // Behind a host's proxy (Render), trust its X-Forwarded-* headers so req.ip is
+  // the real visitor (rate limiting) and req.protocol is https (origin check).
+  app.set('trust proxy', config.TRUST_PROXY_HOPS ?? 'loopback');
   app.use(
     helmet({
       contentSecurityPolicy: {

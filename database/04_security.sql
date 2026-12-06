@@ -68,17 +68,19 @@ GRANT EXECUTE ON PROCEDURE campus_library.sp_waive_fine     TO lms_role_staff;
 
 GRANT ALL PRIVILEGES ON campus_library.* TO lms_role_admin;
 
-DROP USER IF EXISTS 'lms_auth'@'localhost', 'lms_staff'@'localhost', 'lms_patron'@'localhost';
+-- {{DB_APP_HOST}} is where the web app connects from: 'localhost' on a
+-- developer machine, '%' when the app runs on a different host (e.g. Render).
+DROP USER IF EXISTS 'lms_auth'@'{{DB_APP_HOST}}', 'lms_staff'@'{{DB_APP_HOST}}', 'lms_patron'@'{{DB_APP_HOST}}';
 
-CREATE USER 'lms_auth'@'localhost' IDENTIFIED BY '{{LMS_AUTH_PASSWORD}}'
+CREATE USER 'lms_auth'@'{{DB_APP_HOST}}' IDENTIFIED BY '{{LMS_AUTH_PASSWORD}}'
     FAILED_LOGIN_ATTEMPTS 5 PASSWORD_LOCK_TIME 1;
-CREATE USER 'lms_staff'@'localhost' IDENTIFIED BY '{{LMS_STAFF_PASSWORD}}'
+CREATE USER 'lms_staff'@'{{DB_APP_HOST}}' IDENTIFIED BY '{{LMS_STAFF_PASSWORD}}'
     FAILED_LOGIN_ATTEMPTS 5 PASSWORD_LOCK_TIME 1;
-CREATE USER 'lms_patron'@'localhost' IDENTIFIED BY '{{LMS_PATRON_PASSWORD}}'
+CREATE USER 'lms_patron'@'{{DB_APP_HOST}}' IDENTIFIED BY '{{LMS_PATRON_PASSWORD}}'
     FAILED_LOGIN_ATTEMPTS 5 PASSWORD_LOCK_TIME 1;
 
-GRANT lms_role_auth   TO 'lms_auth'@'localhost';
-GRANT lms_role_staff  TO 'lms_staff'@'localhost';
-GRANT lms_role_patron TO 'lms_patron'@'localhost';
+GRANT lms_role_auth   TO 'lms_auth'@'{{DB_APP_HOST}}';
+GRANT lms_role_staff  TO 'lms_staff'@'{{DB_APP_HOST}}';
+GRANT lms_role_patron TO 'lms_patron'@'{{DB_APP_HOST}}';
 
-SET DEFAULT ROLE ALL TO 'lms_auth'@'localhost', 'lms_staff'@'localhost', 'lms_patron'@'localhost';
+SET DEFAULT ROLE ALL TO 'lms_auth'@'{{DB_APP_HOST}}', 'lms_staff'@'{{DB_APP_HOST}}', 'lms_patron'@'{{DB_APP_HOST}}';
